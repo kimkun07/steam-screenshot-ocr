@@ -1,0 +1,13 @@
+/data/
+/output/
+.venv/
+__pycache__/
+*.pyc
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.env
+.env*
+/photo-data/
+*.local.*
