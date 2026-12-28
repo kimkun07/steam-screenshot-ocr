@@ -11,3 +11,4 @@ __pycache__/
 .env*
 /photo-data/
 *.local.*
+!/docs/screenshots/*.png
