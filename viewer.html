@@ -422,11 +422,23 @@ document.addEventListener('keydown',e=>{
 });
 async function copyText(s){
  try{await navigator.clipboard.writeText(s)}catch{
- const a=document.createElement('textarea');a.value=s;(pop.open?pop:document.body).append(a);a.select();if(!document.execCommand('copy')){prompt('Ctrl+C로 복사하세요.',s);a.remove();return}a.remove()}
- notifyCopy('텍스트를 복사했습니다')
+  const a=document.createElement('textarea');
+  a.value=s;(pop.open?pop:document.body).append(a);a.select();
+  let copied=false;
+  try{copied=document.execCommand('copy')}catch{}finally{a.remove()}
+  if(!copied){prompt('Ctrl+C로 복사하세요.',s);return false}
+ }
+ notifyCopy('텍스트를 복사했습니다');
+ return true
 }
 $('close').onclick=()=>pop.close();
-$('copy').onclick=()=>copyText(chosen().map(r=>r.l).join('\n'));
+$('copy').onclick=async()=>{
+ const batch=chosen();
+ if(!batch.length||!await copyText(batch.map(r=>r.l).join('\n')))return;
+ batch.forEach(r=>selected.delete(r.i));
+ if(!selected.size)last=null;
+ sync()
+};
 $('all').onclick=()=>{shown.forEach(r=>{if(r.l)selected.add(r.i)});sync()};
 $('clear').onclick=()=>{selected.clear();last=null;sync()};
 function refresh(){window.scrollTo(0,0);render()}
